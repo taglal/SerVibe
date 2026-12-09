@@ -1,1113 +1,669 @@
-# SERVIBE
-## Részletes projekt- és rendszerkövetelmény-specifikáció
+# ServiBe – Teljes rendszer- és funkcionális specifikáció
+
+## 1. Projektadatok
 
 **Projekt neve:** ServiBe  
-**Projekt típusa:** Webalapú szakemberkereső és szolgáltatáskezelő platform  
-**Fejlesztők:** Hujber Enzó Meliton és Horváth Dániel Gábor  
-**Intézmény:** Bajai SZC Türr István Technikum – 13.A  
+**Intézmény:** Bajai SZC Türr István Technikum  
+**Osztály:** 13.A  
 **Képzés:** Szoftverfejlesztő  
-**Célpiac:** Magyarország  
-**Frontend:** Angular, TypeScript, HTML, SCSS, Bootstrap  
-**Backend:** Node.js, Express.js  
-**Adatbázis:** MySQL  
-**Verziókezelés:** Git, GitHub  
+**Készítők:**
+- Hujber Enzó Meliton
+- Horváth Dániel Gábor
+
+**Célterület:** Magyarország
+
+**Technológiai alapok:**
+- Frontend: Angular, TypeScript, HTML, SCSS, Bootstrap
+- Backend: Node.js, Express.js
+- Adatbázis: MySQL
+- Verziókezelés: Git, GitHub
+
+**Szlogen:** Találd meg. Foglald le. Intézd.
 
 ---
 
-# 1. A projekt bemutatása
+## 2. A projekt bemutatása
 
-## 1.1. A projekt alapötlete
+A ServiBe egy magyarországi szolgáltatókereső és szolgáltatáskezelő webalkalmazás. Célja, hogy egyetlen online felületen kapcsolja össze a szolgáltatásokat kereső ügyfeleket és a szolgáltatást nyújtó szakembereket.
 
-A ServiBe egy olyan webalapú szakemberkereső és szolgáltatáskezelő platform, amelynek célja, hogy összekapcsolja a szolgáltatást kereső ügyfeleket a különböző szolgáltatásokat kínáló szakemberekkel, vállalkozásokkal és magánszemélyekkel.
+A rendszer lehetőséget biztosít arra, hogy az ügyfelek különböző kategóriákban keressenek szakembereket, megtekintsék azok bemutatkozását és szolgáltatásait, ajánlatot kérjenek, időpontot egyeztessenek, valamint kapcsolatot tartsanak a kiválasztott szolgáltatóval.
 
-A rendszer lehetőséget biztosít arra, hogy a felhasználók egyetlen felületen kereshessenek számukra megfelelő szolgáltatót, megtekinthessék annak bemutatkozását, szolgáltatásait, árait, referenciáit és értékeléseit, valamint kapcsolatba léphessenek vele.
+A szolgáltatók saját profilt hozhatnak létre, bemutathatják tevékenységüket, kezelhetik szolgáltatásaikat, válaszolhatnak az ügyfelek megkereséseire, és nyomon követhetik a hozzájuk érkező foglalásokat.
 
-A platform nem csupán egy egyszerű szakember-adatbázis. A cél egy olyan komplex rendszer létrehozása, amely a szolgáltatás igénybevételének teljes folyamatát támogatja a kereséstől egészen a munka elvégzéséig és értékeléséig.
+A rendszer egyik fő célja, hogy a szolgáltatáskeresés, az ajánlatkérés és az időpont-egyeztetés ne különböző felületeken, hanem egy egységes platformon történjen.
 
-A ServiBe központi célkitűzése, hogy a szolgáltatások keresése, az ajánlatkérés, az időpontfoglalás és a kommunikáció egyetlen, átlátható rendszerben történjen.
+## 3. A projekt célja
 
-**Szlogen:** „Találd meg. Foglald le. Intézd.”
+A ServiBe célja egy könnyen használható, átlátható és megbízható online szolgáltatói platform létrehozása.
 
-## 1.2. A projekt célja
+A rendszer az alábbi problémákra kínál megoldást:
 
-A fejlesztés elsődleges célja egy korszerű, biztonságos, felhasználóbarát és reszponzív webalkalmazás létrehozása.
+- A megfelelő szakember megtalálása sokszor időigényes.
+- A szolgáltatók elérhetőségei és szolgáltatásai különböző oldalakon találhatók meg.
+- Az ajánlatkérés és az időpont-egyeztetés gyakran több külön kommunikációs csatornán történik.
+- Az ügyfelek számára nehéz lehet összehasonlítani a különböző szolgáltatókat.
+- A szolgáltatóknak nincs mindig egyetlen felületük a szolgáltatásaik és ügyfélmegkereséseik kezelésére.
 
-A platform céljai:
+A ServiBe ezeket a folyamatokat egy közös rendszerben fogja össze.
 
-- A szolgáltatást kereső ügyfelek és a szolgáltatók összekapcsolása.
-- A szakemberek és szolgáltatások egyszerű kereshetőségének biztosítása.
-- A szolgáltatók online jelenlétének és láthatóságának növelése.
-- Az ajánlatkérés és ajánlatadás folyamatának egyszerűsítése.
-- Az időpontfoglalás és a szolgáltatások kezelésének támogatása.
-- A szolgáltatók és ügyfelek közötti kommunikáció biztosítása.
-- Az elvégzett szolgáltatások értékelhetősége.
-- A megbízhatóság növelése ellenőrzési és értékelési rendszerrel.
+## 4. Célközönség
 
-Hosszú távon a ServiBe célja egy olyan magyarországi szolgáltatói piactér kialakítása, amely különböző szolgáltatási területeket fog össze.
+### 4.1. Ügyfelek
 
-## 1.3. A probléma, amelyre megoldást nyújt
+Olyan magánszemélyek, akik különböző szolgáltatásokat szeretnének igénybe venni.
 
-A szolgáltatások keresése sok esetben több különböző weboldal, közösségi médiafelület, hirdetési oldal és személyes ajánlás átnézését igényli.
+Lehetőségeik:
+- Szolgáltatók keresése és böngészése.
+- Szolgáltatói profilok megtekintése.
+- Szolgáltatások részletes megismerése.
+- Kedvenc szolgáltatók mentése.
+- Ajánlatkérés küldése.
+- Kapott ajánlatok megtekintése.
+- Időpontfoglalás.
+- Üzenetváltás a szolgáltatókkal.
+- Korábbi szolgáltatások értékelése.
 
-Az ügyfelek gyakran nehezen tudják összehasonlítani a szolgáltatók árait, tapasztalatait, elérhetőségét és megbízhatóságát.
+### 4.2. Szolgáltatók
 
-A szolgáltatók számára szintén problémát jelenthet az ügyfelek elérése, az ajánlatkérések kezelése, az időpontok nyilvántartása és a kommunikáció rendszerezése.
+Olyan szakemberek vagy vállalkozások, akik szolgáltatásokat szeretnének kínálni a platformon.
 
-A ServiBe ezeket a problémákat egy közös platformon kívánja kezelni.
+Lehetőségeik:
+- Szolgáltatói profil létrehozása és kezelése.
+- Bemutatkozó információk megadása.
+- Szolgáltatások létrehozása és módosítása.
+- Szolgáltatások kategóriákba sorolása.
+- Ügyfélmegkeresések fogadása.
+- Ajánlatok készítése és elküldése.
+- Foglalások kezelése.
+- Üzenetváltás az ügyfelekkel.
+- Értékelések megtekintése.
 
-## 1.4. A platform értékajánlata
+### 4.3. Vendégek
 
-A ServiBe legfontosabb előnye, hogy a szolgáltatással kapcsolatos folyamatokat egy rendszerben egyesíti.
+Olyan látogatók, akik még nem rendelkeznek felhasználói fiókkal.
 
-Az ügyfél számára:
+Lehetőségeik:
+- A nyilvános főoldal megtekintése.
+- Szolgáltatások és szolgáltatói profilok böngészése.
+- A nyilvánosan elérhető információk megismerése.
+- Regisztráció és bejelentkezés kezdeményezése.
 
-- Egyszerű keresés.
-- Összehasonlítható szolgáltatói profilok.
-- Átlátható értékelések.
-- Közvetlen kapcsolatfelvétel.
-- Ajánlatkérés és ajánlatok összehasonlítása.
-- Online időpontfoglalás.
-- Korábbi ügyek és foglalások nyomon követése.
+Azok a funkciók, amelyek személyes adatokhoz vagy felhasználói műveletekhez kötöttek, bejelentkezést igényelnek.
 
-A szolgáltató számára:
+### 4.4. Adminisztrátorok
 
-- Saját online profil.
-- Szolgáltatások és árak kezelése.
-- Ügyfelek elérése.
-- Ajánlatkérések fogadása.
-- Egyedi ajánlatok készítése.
-- Naptár és foglalások kezelése.
-- Ügyfélkommunikáció.
-- Értékelések és referenciák bemutatása.
+A rendszer működésének felügyeletéért és a felhasználói tartalmak kezeléséért felelős személyek.
 
----
-
-# 2. Célközönség és célpiac
-
-## 2.1. Földrajzi célterület
-
-A platform kezdetben kizárólag Magyarország területén működik.
-
-A keresés során a felhasználók megadhatják a települést, a vármegyét, illetve igény szerint a keresési körzetet.
-
-A későbbi fejlesztési célok között szerepelhet a külföldi piacokra történő terjeszkedés.
-
-## 2.2. Ügyfelek
-
-A rendszer elsődleges felhasználói azok a magánszemélyek, akik valamilyen szolgáltatást szeretnének igénybe venni.
-
-Például:
-
-- Villanyszerelőt keresnek egy lakásfelújításhoz.
-- Takarítót keresnek otthonuk rendszeres takarításához.
-- Fodrászhoz szeretnének időpontot foglalni.
-- Magántanárt keresnek.
-- Autószerelőt keresnek.
-- Fotóst keresnek egy rendezvényhez.
-- Informatikai segítségre van szükségük.
-
-## 2.3. Szolgáltatók
-
-A rendszerben többféle szolgáltató regisztrálhat:
-
-- Egyéni vállalkozók.
-- Cégek és vállalkozások.
-- Önálló szakemberek.
-- Megfelelő képesítéssel rendelkező magánszemélyek.
-- Nem engedélyköteles tevékenységet végző magánszemélyek.
-
-A szabályozott tevékenységeknél a rendszernek lehetőséget kell biztosítania a szükséges képesítések és engedélyek ellenőrzésére.
-
-Fontos, hogy a platform különbséget tegyen a személyazonosság ellenőrzése és a szakmai képesítés ellenőrzése között.
+Lehetőségeik:
+- Felhasználók kezelése.
+- Szolgáltatói profilok ellenőrzése.
+- Bejelentett tartalmak vizsgálata.
+- Nem megfelelő tartalmak kezelése.
+- Szolgáltatási kategóriák kezelése.
+- A platform működésének felügyelete.
 
 ---
 
-# 3. Szolgáltatási kategóriák
+## 5. Szolgáltatási kategóriák
 
-A ServiBe több szolgáltatási területet fog össze.
+A rendszerben a szolgáltatások kategóriákba rendezve jelennek meg. A kategóriák célja, hogy segítsék az ügyfeleket a megfelelő szakember megtalálásában.
 
-## 3.1. Építőipar és felújítás
+Tervezett fő kategóriák:
 
-- Villanyszerelés.
-- Vízszerelés.
-- Festés és mázolás.
-- Burkolás.
-- Asztalosmunkák.
-- Kőművesmunkák.
-- Gipszkartonozás.
-- Tetőfedés.
-- Lakásfelújítás.
+| Kategória | Példák |
+|---|---|
+| Építőipar | Festés, burkolás, villanyszerelés, vízszerelés |
+| Otthon és háztartás | Takarítás, kertgondozás, költöztetés |
+| Járművek | Autószerelés, autókozmetika, gumiszerviz |
+| Szépségápolás | Fodrászat, kozmetika, manikűr |
+| Kreatív szolgáltatások | Fotózás, videózás, grafikai tervezés |
+| Oktatás | Magánóra, nyelvoktatás, korrepetálás |
+| Informatika | Webfejlesztés, számítógép-javítás, informatikai segítség |
+| Állatok | Kisállat-felügyelet, kutyakozmetika, kutyasétáltatás |
 
-## 3.2. Otthon és háztartás
-
-- Lakástakarítás.
-- Irod takarítás.
-- Kertgondozás.
-- Fűnyírás.
-- Költöztetés.
-- Bútorösszeszerelés.
-- Háztartási segítség.
-- Ingatlan-karbantartás.
-
-## 3.3. Járművek és autóipar
-
-- Autószerelés.
-- Gumiszerviz.
-- Autókozmetika.
-- Autóvillamosság.
-- Járműdiagnosztika.
-
-## 3.4. Szépségápolás és wellness
-
-- Fodrászat.
-- Kozmetika.
-- Manikűr és pedikűr.
-- Masszázs.
-- Smink.
-- Egyéb szépségápolási szolgáltatások.
-
-## 3.5. Kreatív szolgáltatások
-
-- Fotózás.
-- Videózás.
-- Grafikai tervezés.
-- Webdesign.
-- Dekoráció.
-- Rendezvényszervezés.
-
-## 3.6. Oktatás és képzés
-
-- Magántanítás.
-- Nyelvoktatás.
-- Zeneoktatás.
-- Informatikai oktatás.
-- Felvételi és vizsgafelkészítés.
-
-## 3.7. Informatika és technológia
-
-- Számítógép-javítás.
-- Laptopjavítás.
-- Informatikai segítségnyújtás.
-- Weboldalkészítés.
-- Programozás.
-- Hálózati szolgáltatások.
-
-## 3.8. Állatokkal kapcsolatos szolgáltatások
-
-- Kutyasétáltatás.
-- Kisállat-felügyelet.
-- Kisállat-gondozás.
-- Állatkozmetika.
-
-A kategóriák és alkategóriák kezelése adminisztrátori jogosultsághoz kötött. Az adminisztrátor új kategóriákat hozhat létre, módosíthatja vagy inaktiválhatja a meglévőket.
+A kategóriák a rendszerben kezelhető módon jelennek meg, így a kínálat rendszerezhető és bővíthető.
 
 ---
 
-# 4. Felhasználói szerepkörök és jogosultságok
+## 6. Felhasználói szerepkörök és jogosultságok
 
-A rendszer négy alapvető felhasználói szerepkört különböztet meg.
+A rendszer három fő jogosultsági szintet különböztet meg:
 
-## 4.1. Vendég
-
-A vendég még nem rendelkezik regisztrált felhasználói fiókkal.
-
-Jogosultságai:
-
-- Főoldal megtekintése.
-- Szolgáltatási kategóriák böngészése.
-- Szolgáltatók keresése.
-- Keresési szűrők használata.
-- Nyilvános szolgáltatói profilok megtekintése.
-- Nyilvános értékelések megtekintése.
+**Vendég**
+- Nyilvános tartalmak megtekintése.
+- Szolgáltatók és szolgáltatások böngészése.
 - Regisztráció és bejelentkezés.
 
-A vendég nem küldhet ajánlatkérést, nem foglalhat időpontot, nem küldhet üzenetet és nem írhat értékelést.
-
-## 4.2. Ügyfél
-
-Az ügyfél regisztrált felhasználó, aki szolgáltatásokat szeretne igénybe venni.
-
-Jogosultságai:
-
+**Bejelentkezett felhasználó**
 - Saját profil kezelése.
-- Szolgáltatók keresése.
-- Szolgáltatói profilok megtekintése.
-- Szolgáltatók kedvencekhez adása.
-- Ajánlatkérés létrehozása.
-- Ajánlatok megtekintése.
-- Ajánlat elfogadása vagy elutasítása.
-- Időpontfoglalás.
-- Foglalások módosítása vagy lemondása a szabályok szerint.
+- Kedvencek kezelése.
+- Ajánlatkérések kezelése.
 - Üzenetküldés.
-- Értesítések megtekintése.
-- Korábbi szolgáltatások megtekintése.
-- Elvégzett szolgáltatások értékelése.
-- Saját adatok és beállítások módosítása.
+- Foglalások kezelése.
+- Értékelések írása a rendszer szabályai szerint.
 
-Egy ügyfél később szolgáltatói profilt is létrehozhat, így ugyanazzal a fiókkal mindkét szerepben használhatja a rendszert.
+A bejelentkezett felhasználó szolgáltatói jogosultságot is használhat, ha szolgáltatóként kíván megjelenni a platformon.
 
-## 4.3. Szolgáltató
+**Adminisztrátor**
+- Adminisztrációs funkciók használata.
+- Felhasználók és szolgáltatói tartalmak felügyelete.
+- Kategóriák kezelése.
+- Bejelentések és moderációs feladatok kezelése.
 
-A szolgáltató olyan regisztrált felhasználó, aki saját szolgáltatásokat kínál a platformon.
-
-Jogosultságai:
-
-- Szolgáltatói profil létrehozása.
-- Bemutatkozás és elérhetőségek kezelése.
-- Szolgáltatási kategóriák kiválasztása.
-- Saját szolgáltatások létrehozása.
-- Szolgáltatások módosítása és inaktiválása.
-- Árak és díjszabások beállítása.
-- Referenciaképek feltöltése.
-- Munkaterület és kiszállási terület megadása.
-- Képesítések és engedélyek benyújtása ellenőrzésre.
-- Ajánlatkérések fogadása.
-- Egyedi ajánlatok készítése.
-- Időpontok és foglalások kezelése.
-- Ügyfelekkel történő kommunikáció.
-- Értékelések megtekintése.
-- Értékelésekre adott válaszok.
-- Statisztikák megtekintése.
-- Előfizetési csomag kezelése.
-
-A szolgáltató csak a saját profilját, szolgáltatásait, ajánlatait, foglalásait és beszélgetéseit kezelheti.
-
-## 4.4. Adminisztrátor
-
-Az adminisztrátor a platform működésének felügyeletéért felelős.
-
-Jogosultságai:
-
-- Felhasználók kezelése.
-- Szolgáltatók kezelése.
-- Szolgáltatói ellenőrzések elbírálása.
-- Kategóriák és alkategóriák kezelése.
-- Szolgáltatások moderálása.
-- Bejelentések és panaszok kezelése.
-- Értékelések moderálása.
-- Felhasználói fiókok korlátozása vagy felfüggesztése.
-- Előfizetési csomagok kezelése.
-- Rendszerstatisztikák megtekintése.
-- Rendszerbeállítások kezelése.
-- Adminisztrátori tevékenységek naplózása.
-
-Az adminisztrátori funkciókat kizárólag megfelelő jogosultsággal rendelkező felhasználó érheti el.
+A felhasználók kizárólag a saját jogosultsági szintjüknek megfelelő műveleteket végezhetik el.
 
 ---
 
-# 5. Részletes funkcionális követelmények
+## 7. A rendszer fő funkciói
 
-## 5.1. Főoldal
+### 7.1. Főoldal
 
-A főoldal a rendszer elsődleges belépési pontja.
-
-Feladata, hogy bemutassa a platform célját, és segítsen a látogatóknak gyorsan megtalálni a keresett szolgáltatást.
-
-A főoldal elemei:
-
-- ServiBe logó és navigációs menü.
-- Keresősáv szolgáltatás és település megadásához.
-- Népszerű szolgáltatási kategóriák.
-- Kiemelt szolgáltatók.
-- Frissen regisztrált szolgáltatók.
-- A platform működésének rövid bemutatása.
-- Regisztrációs és bejelentkezési lehetőség.
-- Szolgáltatói regisztrációra ösztönző rész.
-- Gyakran ismételt kérdések.
-- Kapcsolatfelvételi lehetőség.
-- Adatvédelmi tájékoztató és felhasználási feltételek.
-
-A főoldalnak reszponzívnak kell lennie, és mobiltelefonon is könnyen használhatónak kell maradnia.
-
-## 5.2. Regisztráció
-
-A rendszer lehetőséget biztosít új felhasználói fiók létrehozására.
-
-A regisztráció során bekérendő adatok:
-
-- Teljes név.
-- Felhasználónév.
-- E-mail-cím.
-- Jelszó.
-- Jelszó megerősítése.
-- Adatkezelési tájékoztató és felhasználási feltételek elfogadása.
-
-Követelmények:
-
-- Az e-mail-cím egyedisége.
-- A jelszó megfelelő erősségének ellenőrzése.
-- A két jelszómező egyezőségének vizsgálata.
-- Kötelező mezők ellenőrzése.
-- Hibás adatok esetén érthető visszajelzés.
-- A jelszó biztonságos, visszafejthetetlen formában történő tárolása.
-- Sikeres regisztráció után a felhasználó bejelentkezhet.
-
-A szolgáltatói profil létrehozása nem kötelező a regisztráció pillanatában. Az ügyfél később is aktiválhatja a szolgáltatói funkciókat.
-
-## 5.3. Bejelentkezés és kijelentkezés
-
-A felhasználó e-mail-cím és jelszó segítségével jelentkezhet be.
-
-A rendszer feladatai:
-
-- A megadott adatok ellenőrzése.
-- A felhasználó azonosítása.
-- Jogosultságok betöltése.
-- Hitelesítési állapot kezelése.
-- Sikeres bejelentkezés után a megfelelő felület megjelenítése.
-- Kijelentkezéskor a munkamenet biztonságos lezárása.
-
-Hibás bejelentkezési adatok esetén a rendszer általános, biztonságos hibaüzenetet jelenít meg.
-
-A későbbi fejlesztések között szerepelhet az e-mailes jelszó-visszaállítás és a kétlépcsős azonosítás.
-
-## 5.4. Felhasználói profil
-
-Minden regisztrált felhasználó rendelkezik saját profiloldallal.
-
-A profilban szereplő adatok:
-
-- Teljes név.
-- Felhasználónév.
-- E-mail-cím.
-- Profilkép.
-- Regisztráció időpontja.
-- Fiók állapota.
-- Fiókbeállítások.
-
-A felhasználó módosíthatja saját adatait, profilképét és jelszavát.
-
-Az e-mail-cím módosításakor új e-mailes megerősítés alkalmazható.
-
-## 5.5. Szolgáltatói profil
-
-A szolgáltatói profil a szolgáltató nyilvános bemutatkozó oldala.
-
-Tartalma:
-
-- Szolgáltató neve vagy vállalkozás neve.
-- Profilkép vagy céges logó.
-- Rövid bemutatkozás.
-- Részletes leírás.
-- Szolgáltatási kategóriák.
-- Elérhető szolgáltatások.
-- Árak vagy díjszabási információk.
-- Működési terület.
-- Kiszállási lehetőségek.
-- Referenciaképek.
-- Értékelések.
-- Ellenőrzési státusz.
-- Foglalási lehetőség.
-- Ajánlatkérési lehetőség.
-- Üzenetküldési lehetőség.
-
-A szolgáltató saját profilját bármikor módosíthatja.
-
-A profil csak akkor jelenhet meg nyilvánosan, ha megfelel a platform közzétételi feltételeinek.
-
-## 5.6. Szolgáltatások kezelése
-
-A szolgáltató több különböző szolgáltatást is létrehozhat.
-
-Egy szolgáltatás adatai:
-
-- Szolgáltatás neve.
-- Kategória.
-- Alkategória.
-- Leírás.
-- Ár.
-- Árazási mód.
-- Várható időtartam.
-- Szolgáltatás helye.
-- Kiszállási lehetőség.
-- Kapcsolódó képek.
-- Aktív vagy inaktív állapot.
-
-Lehetséges árazási módok:
-
-- Fix ár.
-- Óradíj.
-- Négyzetméter alapú díj.
-- Egyedi ajánlat alapján meghatározott ár.
-
-A szolgáltató saját szolgáltatásait létrehozhatja, módosíthatja, inaktiválhatja és törölheti a rendszer szabályai szerint.
-
-## 5.7. Szolgáltatók keresése
-
-A keresési funkció a platform egyik legfontosabb eleme.
-
-A felhasználó az alábbiak alapján kereshet:
-
-- Szolgáltatás neve.
-- Kategória.
-- Alkategória.
-- Település.
-- Vármegye.
-- Keresési távolság.
-- Értékelés.
-- Ár.
-- Ellenőrzött státusz.
-- Elérhető időpont.
-- Szolgáltatás helye.
-
-A szolgáltatás helye lehet:
-
-- A szolgáltató telephelyén.
-- Az ügyfél által megadott helyszínen.
-- Online.
-
-Rendezési lehetőségek:
-
-- Legrelevánsabb találatok.
-- Legjobb értékelés.
-- Legolcsóbb szolgáltatás.
-- Legmagasabb ár.
-- Legújabb szolgáltatók.
-
-A találatok kártyás elrendezésben jelennek meg.
-
-Egy találati kártya tartalmazza:
-
-- Profilképet.
-- Szolgáltató nevét.
-- Fő szolgáltatási kategóriát.
-- Rövid leírást.
-- Értékelést.
-- Helyszínt.
-- Ártól vagy díjszabástól kezdődő információt, ha rendelkezésre áll.
-- Ellenőrzési jelölést.
-- Profil megtekintése lehetőséget.
-
-A keresési eredményeket lapozással vagy fokozatos betöltéssel kell megjeleníteni.
-
-## 5.8. Kedvencek
-
-Az ügyfelek kedvenc szolgáltatókat menthetnek el.
-
-Funkciók:
-
-- Szolgáltató hozzáadása a kedvencekhez.
-- Szolgáltató eltávolítása a kedvencek közül.
-- Kedvencek listájának megtekintése.
-- Kedvenc szolgáltatói profil megnyitása.
-
-Egy felhasználó ugyanazt a szolgáltatót csak egyszer mentheti el a kedvencei közé.
-
-## 5.9. Ajánlatkérés
-
-Az ajánlatkérés lehetővé teszi, hogy az ügyfél részletesen leírja az elvégzendő munkát.
-
-Az ajánlatkérés adatai:
-
-- Megnevezés.
-- Szolgáltatási kategória.
-- Részletes leírás.
-- Helyszín.
-- Kívánt időpont vagy időszak.
-- Tervezett költségkeret, opcionálisan.
-- Csatolt képek.
-- Kiválasztott szolgáltató vagy szolgáltatók.
-
-Az ajánlatkérés egy vagy több megfelelő szolgáltatóhoz is eljuttatható.
-
-A szolgáltató értesítést kap az új ajánlatkérésről.
-
-Az ügyfél a saját ajánlatkéréseit egy külön felületen kezelheti.
-
-Állapotok:
-
-- Függőben.
-- Ajánlatra vár.
-- Ajánlat érkezett.
-- Lezárt.
-- Visszavont.
-
-## 5.10. Ajánlatadás
-
-A szolgáltató az ajánlatkérés alapján egyedi ajánlatot készíthet.
-
-Az ajánlat tartalmazza:
-
-- Ajánlott árat.
-- A munka részletes leírását.
-- Várható időtartamot.
-- Lehetséges időpontokat.
-- Érvényességi időt.
-- Egyéb feltételeket.
-
-Az ügyfél az ajánlatot:
-
-- Elfogadhatja.
-- Elutasíthatja.
-- A megadott érvényességi idő lejárta előtt visszautasíthatja vagy további egyeztetést kezdeményezhet.
-
-Az ajánlat elfogadása után a rendszer lehetőséget biztosít a kapcsolódó időpontfoglalás létrehozására.
-
-Ajánlati státuszok:
-
-- Függőben.
-- Elküldve.
-- Elfogadva.
-- Elutasítva.
-- Lejárt.
-- Visszavont.
-
-Az ajánlatokhoz kapcsolódó módosításokat és állapotváltozásokat a rendszer nyilvántartja.
-
-## 5.11. Időpontfoglalás
-
-A szolgáltató megadhatja az elérhető időpontjait.
-
-A foglalási rendszer feladata, hogy az ügyfél számára megjelenítse a szabad időpontokat, és megakadályozza az ugyanarra az időszakra történő ütköző foglalásokat.
-
-A foglalás adatai:
-
-- Ügyfél.
-- Szolgáltató.
-- Kapcsolódó szolgáltatás.
-- Foglalás dátuma.
-- Kezdési idő.
-- Befejezési idő vagy időtartam.
-- Helyszín.
-- Megjegyzés.
-- Foglalás állapota.
-
-Foglalási státuszok:
-
-- Függőben.
-- Megerősítve.
-- Teljesítve.
-- Elutasítva.
-- Lemondva.
-- Nem jelent meg.
-
-A szolgáltató beállíthatja, hogy a foglalások automatikusan vagy manuális jóváhagyás után legyenek véglegesek.
-
-A foglalás módosításáról és lemondásáról mindkét érintett fél értesítést kap.
-
-A foglalási ütközéseket backendoldali ellenőrzéssel és adatbázis-tranzakciókkal kell kezelni.
-
-## 5.12. Üzenetküldés
-
-A platform belső üzenetküldő rendszert biztosít az ügyfelek és szolgáltatók közötti kommunikációhoz.
-
-Funkciók:
-
-- Beszélgetések létrehozása.
-- Üzenetek küldése.
-- Üzenetek fogadása.
-- Beszélgetések listázása.
-- Küldési idő megjelenítése.
-- Olvasottsági állapot.
-- Kapcsolódó ajánlat vagy foglalás megjelenítése.
-
-A beszélgetéseket kizárólag azok a felhasználók érhetik el, akik a beszélgetés résztvevői.
-
-Az első változatban hagyományos, adatbázis-alapú üzenetküldés is elegendő. Később Socket.IO segítségével valós idejű kommunikáció is kialakítható.
-
-## 5.13. Értékelési rendszer
-
-Az ügyfelek a teljesített szolgáltatásokat értékelhetik.
-
-Az értékelés tartalma:
-
-- 1–5 csillagos pontszám.
-- Szöveges vélemény.
-- Értékelés dátuma.
-- Kapcsolódó szolgáltatás vagy foglalás.
-
-Követelmények:
-
-- Csak teljesített szolgáltatáshoz lehessen értékelést létrehozni.
-- Egy teljesített foglaláshoz egy ügyfél egy értékelést írhasson.
-- A szolgáltató válaszolhasson az értékelésre.
-- A nem megfelelő tartalom bejelenthető legyen.
-- Az adminisztrátor moderálhassa a szabályzatba ütköző értékeléseket.
-
-A szolgáltató átlagos értékelése a profilján is megjelenik.
-
-## 5.14. Értesítési rendszer
-
-A rendszer értesítéseket küld a fontos eseményekről.
-
-Értesítési események:
-
-- Új ajánlatkérés érkezett.
-- Új ajánlat érkezett.
-- Ajánlatot elfogadtak vagy elutasítottak.
-- Új üzenet érkezett.
-- Foglalást megerősítettek.
-- Foglalást módosítottak.
-- Foglalást lemondtak.
-- Közeledik a foglalás időpontja.
-- Új értékelés érkezett.
-- A szolgáltatói ellenőrzés eredménye megérkezett.
-
-Az első változatban az értesítések a felhasználói felületen jelennek meg.
-
-Később e-mailes és mobilos push értesítések is kialakíthatók.
-
-## 5.15. Szolgáltatói ellenőrzés
-
-A ServiBe fontos célja a platform megbízhatóságának növelése.
-
-A szolgáltató ellenőrzési folyamaton mehet keresztül.
-
-A folyamat lépései:
-
-1. A szolgáltató megadja a szükséges adatokat.
-2. Feltölti az adott tevékenységhez szükséges dokumentumokat.
-3. A rendszer ellenőrzésre váró státuszba helyezi a kérelmet.
-4. Az adminisztrátor megvizsgálja a benyújtott adatokat.
-5. Az adminisztrátor elfogadja, elutasítja vagy hiánypótlásra visszaküldi a kérelmet.
-6. A szolgáltató értesítést kap a döntésről.
-
-Ellenőrzési állapotok:
-
-- Nincs benyújtva.
-- Ellenőrzés alatt.
-- Elfogadva.
-- Elutasítva.
-- Hiánypótlás szükséges.
-- Felfüggesztve.
-
-A rendszernek különbséget kell tennie az alábbiak között:
-
-- Személyazonosság vagy szolgáltatói adatok ellenőrzése.
-- Szakmai képesítés vagy engedély ellenőrzése.
-
-Nem minden szolgáltatási tevékenység igényel szakmai képesítést vagy hatósági engedélyt. A követelményeket az adott tevékenység szabályaihoz kell igazítani.
-
-Az ellenőrzési jelölés pontosan azt mutathatja, amit a platform ténylegesen ellenőrzött. Nem jelent automatikus garanciát a szolgáltatás minőségére.
-
-A feltöltött dokumentumokat biztonságosan, korlátozott hozzáféréssel kell tárolni.
-
-## 5.16. Adminisztrációs felület
-
-Az adminisztrációs felület kizárólag adminisztrátori jogosultsággal érhető el.
-
-Főbb modulok:
-
-**Vezérlőpult**
-- Regisztrált felhasználók száma.
-- Szolgáltatók száma.
-- Aktív szolgáltatások száma.
-- Új ajánlatkérések száma.
-- Foglalások száma.
-- Ellenőrzésre váró szolgáltatók.
-
-**Felhasználókezelés**
-- Felhasználók listázása.
-- Keresés és szűrés.
-- Felhasználói adatok megtekintése.
-- Fiókok korlátozása.
-- Fiókok felfüggesztése.
-
-**Szolgáltatókezelés**
-- Szolgáltatói profilok listázása.
-- Ellenőrzési kérelmek megtekintése.
-- Dokumentumok ellenőrzése.
-- Ellenőrzési státusz módosítása.
-
-**Kategóriakezelés**
-- Új kategória létrehozása.
-- Kategória módosítása.
-- Alkategóriák kezelése.
-- Kategóriák inaktiválása.
-
-**Tartalommoderálás**
-- Szolgáltatások ellenőrzése.
-- Értékelések kezelése.
-- Bejelentések feldolgozása.
-
-**Rendszerfelügyelet**
-- Statisztikák.
-- Előfizetési csomagok.
-- Adminisztrátori tevékenységek naplója.
-
----
-
-# 6. Felhasználói munkafolyamatok
-
-## 6.1. Szolgáltatás keresésének folyamata
-
-1. A látogató megnyitja a ServiBe főoldalát.
-2. Megadja a keresett szolgáltatást.
-3. Megadja a települést.
-4. A rendszer megjeleníti a találatokat.
-5. A látogató szűrőket alkalmazhat.
-6. Megnyitja egy szolgáltató profilját.
-7. Megtekinti a szolgáltatásokat, árakat és értékeléseket.
-8. Regisztráció vagy bejelentkezés után ajánlatot kérhet vagy időpontot foglalhat.
-
-## 6.2. Ajánlatkérés folyamata
-
-1. Az ügyfél kiválaszt egy szolgáltatót.
-2. Kitölti az ajánlatkérési űrlapot.
-3. Megadja a munka részleteit.
-4. Szükség esetén képeket csatol.
-5. Elküldi az ajánlatkérést.
-6. A szolgáltató értesítést kap.
-7. A szolgáltató elkészíti az ajánlatot.
-8. Az ügyfél megtekinti és elfogadja vagy elutasítja azt.
-9. Elfogadás esetén időpontfoglalás vagy további egyeztetés következik.
-
-## 6.3. Szolgáltatói regisztráció folyamata
-
-1. A felhasználó létrehozza saját fiókját.
-2. Kiválasztja a szolgáltatói profil létrehozását.
-3. Megadja a szolgáltatói adatokat.
-4. Kiválasztja a szolgáltatási kategóriákat.
-5. Feltölti a szükséges bemutatkozó képeket.
-6. Megadja a működési területét.
-7. Szükség esetén benyújtja az ellenőrzéshez szükséges dokumentumokat.
-8. Az adminisztrátor elvégzi az ellenőrzést.
-9. A megfelelő feltételek teljesülése után a profil nyilvánossá válhat.
-
-## 6.4. Időpontfoglalás folyamata
-
-1. Az ügyfél megnyitja a szolgáltató profilját.
-2. Kiválasztja a szolgáltatást.
-3. Megtekinti az elérhető időpontokat.
-4. Kiválasztja a megfelelő időpontot.
-5. Megadja a szükséges adatokat.
-6. Elküldi a foglalási kérelmet.
-7. A szolgáltató jóváhagyja vagy elutasítja a foglalást, ha manuális megerősítés szükséges.
-8. A rendszer mindkét fél számára visszajelzést küld.
-9. A szolgáltatás teljesítése után a foglalás lezárható és értékelhető.
-
----
-
-# 7. Felhasználói felület és oldalszerkezet
-
-## 7.1. Nyilvános oldalak
-
-- Főoldal.
-- Szolgáltatási kategóriák.
-- Keresési eredmények.
-- Szolgáltatói profil.
-- Szolgáltatás részletei.
-- Hogyan működik?
-- Rólunk.
-- Kapcsolat.
-- Gyakran ismételt kérdések.
-- Regisztráció.
-- Bejelentkezés.
-- Adatvédelmi tájékoztató.
-- Felhasználási feltételek.
-
-## 7.2. Ügyfélfelület
-
-- Ügyfél vezérlőpult.
-- Saját profil.
-- Ajánlatkéréseim.
-- Beérkezett ajánlatok.
-- Foglalásaim.
-- Üzeneteim.
-- Kedvenceim.
-- Értékeléseim.
-- Értesítéseim.
-- Beállítások.
-
-## 7.3. Szolgáltatói felület
-
-- Szolgáltatói vezérlőpult.
-- Saját profil.
-- Szolgáltatásaim.
-- Referenciáim.
-- Beérkezett ajánlatkérések.
-- Elküldött ajánlatok.
-- Foglalásaim.
-- Naptár.
-- Üzeneteim.
-- Értékeléseim.
-- Statisztikák.
-- Ellenőrzési adataim.
-- Előfizetésem.
-- Beállítások.
-
-## 7.4. Adminisztrációs felület
-
-- Admin vezérlőpult.
-- Felhasználók.
-- Szolgáltatók.
-- Ellenőrzési kérelmek.
-- Kategóriák.
-- Szolgáltatások.
-- Ajánlatkérések.
-- Foglalások.
-- Értékelések.
-- Bejelentések.
-- Előfizetések.
-- Rendszerbeállítások.
-- Adminisztrátori napló.
-
----
-
-# 8. Technológiai specifikáció
-
-## 8.1. Frontend – Angular
-
-A frontend Angular keretrendszerrel készül.
-
-Az Angular feladata a felhasználói felület megjelenítése, a felhasználói interakciók kezelése és a backend API-val történő kommunikáció.
-
-Használt technológiák:
-
-- Angular.
-- TypeScript.
-- HTML5.
-- SCSS.
-- Bootstrap.
-- Bootstrap Icons.
-- Angular Router.
-- Angular Forms.
-- Angular HttpClient.
-
-A frontend komponensalapú felépítést használ.
-
-Tervezett főbb elemek:
-
-- Közös navigációs sáv.
-- Lábléc.
-- Keresőkomponens.
-- Kategóriakártyák.
-- Szolgáltatói kártyák.
-- Profilkomponensek.
-- Űrlapok.
-- Üzenetküldő komponens.
-- Dashboard-komponensek.
-- Adminisztrációs komponensek.
-
-Az Angular Route Guardokkal történik a jogosultsághoz kötött oldalak védelme. A jogosultságokat azonban minden esetben a backendnek is ellenőriznie kell.
-
-## 8.2. Backend – Node.js és Express.js
-
-A backend Node.js futtatókörnyezetben, Express.js keretrendszerrel készül.
+A főoldal a rendszer központi felülete.
 
 Feladata:
+- A ServiBe bemutatása.
+- A fő szolgáltatási kategóriák megjelenítése.
+- A szolgáltatók és szolgáltatások felfedezésének támogatása.
+- A keresési lehetőség biztosítása.
+- A regisztráció és bejelentkezés elérhetővé tétele.
 
-- API-végpontok biztosítása.
-- Felhasználók kezelése.
-- Hitelesítés és jogosultságkezelés.
-- Adatbázis-kapcsolat.
-- Szolgáltatások kezelése.
-- Ajánlatkérések és ajánlatok kezelése.
-- Foglalások kezelése.
-- Üzenetek tárolása.
-- Értékelések kezelése.
-- Fájlok feltöltésének kezelése.
-- Adminisztrációs műveletek kiszolgálása.
+A főoldalnak áttekinthető módon kell bemutatnia a platform legfontosabb funkcióit.
 
-A backend rétegzett felépítést követ.
+### 7.2. Regisztráció és bejelentkezés
 
+A rendszer lehetőséget biztosít új felhasználói fiók létrehozására és a meglévő fiókba történő bejelentkezésre.
 
+A regisztráció során a felhasználónak meg kell adnia a fiók létrehozásához szükséges adatokat.
 
-## 8.3. Adatbázis – MySQL
+A rendszer feladata:
+- A kötelező adatok ellenőrzése.
+- Az e-mail-cím egyediségének ellenőrzése.
+- A jelszó biztonságos tárolása.
+- A hibás vagy hiányos adatok jelzése.
+- A bejelentkezési adatok ellenőrzése.
+- A jogosultságok kezelése.
 
-A platform MySQL relációs adatbázist használ.
+A felhasználó a saját fiókjához kapcsolódó adatokat kezelheti.
 
-Az adatbázis feladata a felhasználói adatok, szolgáltatások, ajánlatkérések, foglalások, üzenetek, értékelések és egyéb rendszeradatok tárolása.
+### 7.3. Felhasználói profil
 
-Az adatbázis neve: `servibe`.
+Minden regisztrált felhasználó rendelkezik saját profillal.
 
-A táblák között elsődleges és idegen kulcsok biztosítják a kapcsolatokat.
+A profil a felhasználóhoz kapcsolódó alapvető információkat tartalmazza.
 
-## 8.4. REST API
+A felhasználó lehetőséget kap:
+- Saját adatainak megtekintésére.
+- Adatainak módosítására.
+- Profilinformációinak kezelésére.
+- Saját tevékenységeihez kapcsolódó információk megtekintésére.
 
-Az Angular frontend REST API-n keresztül kommunikál a backenddel.
+A személyes adatok kizárólag az arra jogosult személyek számára érhetők el.
 
-A kommunikáció JSON formátumban történik.
+### 7.4. Szolgáltatói profil
 
-Tervezett API-végpontok:
+A szolgáltatók külön profillal jelenhetnek meg a platformon.
 
-| Terület | Példa végpont |
+A profil célja, hogy az ügyfelek megismerhessék a szolgáltatót és annak tevékenységét.
+
+A szolgáltatói profil tartalmazhat:
+- Szolgáltató nevét vagy vállalkozásának nevét.
+- Bemutatkozást.
+- Profilképet.
+- Elérhetőségi információkat.
+- Működési területet.
+- Kínált szolgáltatásokat.
+- Értékeléseket.
+- Ellenőrzési státuszra vonatkozó információkat.
+
+A szolgáltató kezelheti saját profiljának adatait.
+
+### 7.5. Szolgáltatáskezelés
+
+A szolgáltatók lehetőséget kapnak saját szolgáltatásaik létrehozására és kezelésére.
+
+Egy szolgáltatás bemutatásához szükséges lehet:
+- A szolgáltatás megnevezése.
+- Részletes leírása.
+- Kategóriája.
+- Ára vagy árazási módja.
+- A szolgáltatás helye vagy működési területe.
+- Kapcsolódó képek.
+
+A szolgáltató módosíthatja és kezelheti saját szolgáltatásainak adatait.
+
+Az ügyfelek megtekinthetik az elérhető szolgáltatásokat és azok részleteit.
+
+### 7.6. Keresési és szűrési rendszer
+
+A keresőrendszer feladata, hogy az ügyfelek gyorsan megtalálják a számukra megfelelő szolgáltatót.
+
+A keresés során a felhasználók a következő szempontokat használhatják:
+- Szolgáltatás neve.
+- Szolgáltatási kategória.
+- Település vagy földrajzi terület.
+- Szolgáltató neve.
+- Ár vagy árkategória.
+- Értékelés.
+
+A találatok áttekinthető formában jelennek meg.
+
+A keresési és szűrési feltételek kombinálhatók, hogy a felhasználó pontosabb találatokat kapjon.
+
+### 7.7. Kedvencek
+
+A bejelentkezett felhasználók kedvencként menthetik a számukra érdekes szolgáltatókat.
+
+A funkció célja, hogy a felhasználók később könnyen visszataláljanak a kiválasztott szolgáltatókhoz.
+
+A felhasználó:
+- Kedvencekhez adhat szolgáltatókat.
+- Eltávolíthat szolgáltatókat a kedvencek közül.
+- Megtekintheti saját kedvenceinek listáját.
+
+A kedvencek listája felhasználónként különül el.
+
+### 7.8. Ajánlatkérés
+
+Az ügyfelek ajánlatot kérhetnek a szolgáltatóktól.
+
+Az ajánlatkérés célja, hogy az ügyfél részletesen leírhassa az igényét, a szolgáltató pedig ez alapján árajánlatot vagy szolgáltatási javaslatot készíthessen.
+
+Az ajánlatkéréshez kapcsolódhat:
+- A keresett szolgáltatás.
+- Az igény részletes leírása.
+- A szolgáltatás helyszíne.
+- Az ügyfél által megadott időpont vagy időszak.
+- Egyéb, a szolgáltatás teljesítéséhez szükséges információ.
+
+Az ügyfél megtekintheti a saját ajánlatkéréseit és azok állapotát.
+
+### 7.9. Ajánlatadás
+
+A szolgáltató megtekintheti a hozzá érkező ajánlatkéréseket, és válaszolhat azokra.
+
+Az ajánlat tartalmazhat:
+- Az ajánlott szolgáltatás leírását.
+- Az árat vagy díjazást.
+- A teljesítés feltételeit.
+- A vállalt időpontot vagy időszakot.
+- Egyéb fontos információkat.
+
+Az ügyfél megtekintheti a kapott ajánlatokat, és dönthet azok elfogadásáról vagy elutasításáról.
+
+Az ajánlatok állapotának egyértelműen követhetőnek kell lennie mindkét fél számára.
+
+### 7.10. Időpontfoglalás
+
+A rendszer lehetőséget biztosít arra, hogy az ügyfél időpontot egyeztessen vagy foglaljon a szolgáltatónál.
+
+A foglalás a szolgáltatáshoz és az érintett felhasználókhoz kapcsolódik.
+
+A foglalás során kezelni kell:
+- A kiválasztott szolgáltatást.
+- Az ügyfelet.
+- A szolgáltatót.
+- A foglalás időpontját.
+- A foglalás állapotát.
+- A kapcsolódó megjegyzéseket.
+
+Az ügyfél és a szolgáltató is megtekintheti a hozzá kapcsolódó foglalásokat.
+
+### 7.11. Üzenetküldés
+
+A rendszer lehetőséget biztosít az ügyfelek és szolgáltatók közötti kommunikációra.
+
+Az üzenetküldés célja, hogy a felek a szolgáltatással, ajánlatkéréssel vagy foglalással kapcsolatos kérdéseiket egy helyen intézhessék.
+
+A rendszernek biztosítania kell:
+- Üzenetek küldését.
+- Beérkezett üzenetek megtekintését.
+- Beszélgetések elkülönítését.
+- Az üzenetek időrendi megjelenítését.
+
+A felhasználók csak azokhoz a beszélgetésekhez férhetnek hozzá, amelyekben részt vesznek, vagy amelyek megtekintésére jogosultságuk van.
+
+### 7.12. Értékelési rendszer
+
+A rendszer lehetőséget biztosít arra, hogy az ügyfelek értékeljék az igénybe vett szolgáltatásokat.
+
+Az értékelés célja, hogy segítsen a későbbi ügyfeleknek a megfelelő szolgáltató kiválasztásában.
+
+Az értékelés tartalmazhat:
+- Pontszámot.
+- Szöveges véleményt.
+- Az értékelés időpontját.
+
+Az értékelések a megfelelő szolgáltatóhoz kapcsolódnak.
+
+Az értékelési rendszernek meg kell akadályoznia a jogosulatlan vagy nem valós értékeléseket.
+
+### 7.13. Értesítések
+
+A rendszer értesítésekkel tájékoztatja a felhasználókat a számukra fontos eseményekről.
+
+Értesítést válthat ki például:
+- Új ajánlatkérés érkezése.
+- Ajánlat érkezése.
+- Ajánlat elfogadása vagy elutasítása.
+- Foglalás létrejötte vagy állapotváltozása.
+- Új üzenet érkezése.
+- Értékelés érkezése.
+
+Az értesítések célja, hogy a felhasználók időben értesüljenek a fiókjukat érintő változásokról.
+
+### 7.14. Szolgáltatói ellenőrzés
+
+A platform célja, hogy megbízható szolgáltatói kínálatot biztosítson.
+
+Ennek érdekében a szolgáltatói profilok ellenőrzésére lehetőség van.
+
+Az ellenőrzés célja:
+- A szolgáltató által megadott információk felülvizsgálata.
+- A szükséges dokumentumok vagy igazolások ellenőrzése.
+- A szolgáltatói státusz kezelése.
+- Az ellenőrzés eredményének nyilvántartása.
+
+A rendszerben egyértelműen meg kell különböztetni az ellenőrzött és az ellenőrzés alatt álló szolgáltatókat.
+
+### 7.15. Adminisztrációs felület
+
+Az adminisztrációs felület a rendszer felügyeletét támogatja.
+
+Az adminisztrátor feladatai:
+- Felhasználói fiókok kezelése.
+- Szolgáltatói profilok ellenőrzése.
+- Kategóriák kezelése.
+- Bejelentett tartalmak vizsgálata.
+- Nem megfelelő vagy szabályellenes tartalmak kezelése.
+- A platform működésének felügyelete.
+
+Az adminisztrációs funkciók kizárólag megfelelő jogosultsággal érhetők el.
+
+---
+
+## 8. Felhasználói munkafolyamatok
+
+### 8.1. Ügyfél munkafolyamata
+
+1. A látogató megnyitja a ServiBe weboldalát.
+2. Megkeresi a számára szükséges szolgáltatást.
+3. Kiválasztja a megfelelő kategóriát vagy keresési feltételeket használ.
+4. Megtekinti a szolgáltatók profilját.
+5. Kiválasztja a számára megfelelő szolgáltatót.
+6. Bejelentkezik vagy regisztrál.
+7. Ajánlatot kér, vagy a rendelkezésre álló lehetőségek alapján időpontot egyeztet.
+8. Megtekinti a kapott ajánlatot.
+9. Elfogadja vagy elutasítja az ajánlatot.
+10. Kezeli a kapcsolódó foglalást.
+11. A szolgáltatás igénybevétele után értékelheti a szolgáltatót.
+
+### 8.2. Szolgáltatói munkafolyamat
+
+1. A szolgáltató regisztrál a platformon.
+2. Létrehozza vagy kiegészíti szolgáltatói profilját.
+3. Megadja a kínált szolgáltatásokat.
+4. Kezeli a profilját és szolgáltatásait.
+5. Fogadja az ügyfelek ajánlatkéréseit.
+6. Elkészíti és elküldi az ajánlatokat.
+7. Kezeli a foglalásokat.
+8. Kommunikál az ügyfelekkel.
+9. Megtekinti az ügyfelek értékeléseit.
+
+### 8.3. Adminisztrátori munkafolyamat
+
+1. Az adminisztrátor belép a megfelelő jogosultsággal.
+2. Megtekinti a rendszerben kezelt felhasználókat és tartalmakat.
+3. Ellenőrzi a szolgáltatói profilokat.
+4. Kezeli a bejelentéseket.
+5. Szükség esetén intézkedik a nem megfelelő tartalmakkal kapcsolatban.
+6. Kezeli a szolgáltatási kategóriákat.
+
+---
+
+## 9. Üzleti és működési szabályok
+
+A rendszer működésének egyértelműnek és következetesnek kell lennie.
+
+### 9.1. Felhasználói szabályok
+- Minden felhasználói fiókhoz egyedi azonosítás szükséges.
+- A felhasználók csak a saját adataikat és a számukra engedélyezett információkat kezelhetik.
+- A szolgáltatói funkciók csak megfelelő szolgáltatói jogosultsággal használhatók.
+- Az adminisztrációs funkciók kizárólag adminisztrátori jogosultsággal érhetők el.
+
+### 9.2. Ajánlatkérési szabályok
+- Az ajánlatkérésnek egyértelműen kapcsolódnia kell az ügyfélhez és a kiválasztott szolgáltatóhoz.
+- Az ajánlatkérések állapotának követhetőnek kell lennie.
+- Az ügyfél és a szolgáltató csak a jogosultságának megfelelő műveleteket végezheti el.
+
+### 9.3. Foglalási szabályok
+- A foglalásnak kapcsolódnia kell az ügyfélhez és a szolgáltatóhoz.
+- A foglalás állapotát mindkét érintett fél számára követhetővé kell tenni.
+- A foglalás módosítására és lemondására vonatkozó feltételeket a rendszernek egyértelműen meg kell jelenítenie.
+
+### 9.4. Értékelési szabályok
+- Értékelést csak jogosult felhasználó adhat.
+- Az értékelésnek a megfelelő szolgáltatáshoz vagy szolgáltatóhoz kell kapcsolódnia.
+- Az értékelések moderálhatók.
+
+---
+
+## 10. Adatbázis-követelmények
+
+Az adatbázis feladata a rendszer működéséhez szükséges adatok biztonságos és következetes tárolása.
+
+Az adatbázisnak biztosítania kell az adatok közötti kapcsolatok kezelését, az adatok épségének megőrzését és a jogosultságok szerinti hozzáférést.
+
+### 10.1. Tárolandó fő adatkörök
+
+| Adatkör | Feladata |
 |---|---|
-| Regisztráció | POST /api/auth/register |
-| Bejelentkezés | POST /api/auth/login |
-| Kijelentkezés | POST /api/auth/logout |
-| Profil | GET /api/users/me |
-| Profil módosítása | PATCH /api/users/me |
-| Kategóriák | GET /api/categories |
-| Szolgáltatások | GET /api/services |
-| Szolgáltatás létrehozása | POST /api/services |
-| Szolgáltatók keresése | GET /api/providers |
-| Ajánlatkérés | POST /api/quote-requests |
-| Ajánlatok | GET /api/offers |
-| Ajánlat elfogadása | PATCH /api/offers/:id/accept |
-| Foglalások | GET /api/bookings |
-| Foglalás létrehozása | POST /api/bookings |
-| Üzenetek | GET /api/conversations |
-| Értékelések | POST /api/reviews |
-| Értesítések | GET /api/notifications |
-| Admin felhasználók | GET /api/admin/users |
+| Felhasználók | Regisztrált felhasználók adatai |
+| Jogosultságok | A felhasználók szerepkörei és hozzáférései |
+| Szolgáltatói profilok | A szolgáltatók bemutatkozó adatai |
+| Kategóriák | A szolgáltatások csoportosítása |
+| Szolgáltatások | A szolgáltatók által kínált szolgáltatások |
+| Kedvencek | A felhasználók által mentett szolgáltatók |
+| Ajánlatkérések | Az ügyfelek megkeresései |
+| Ajánlatok | A szolgáltatók válaszai |
+| Foglalások | A szolgáltatásokhoz kapcsolódó időpontok |
+| Üzenetek | A felhasználók közötti kommunikáció |
+| Értékelések | A szolgáltatásokról és szolgáltatókról adott vélemények |
+| Értesítések | A felhasználókat érintő rendszerüzenetek |
+| Ellenőrzések | A szolgáltatók ellenőrzési folyamatai |
+| Bejelentések | A felhasználók által jelzett problémák |
 
-A végpontok pontos kérés- és válaszformátumát a fejlesztés során API-dokumentációban is rögzíteni kell.
+### 10.2. Adatkapcsolatok
 
----
+Az adatbázisban biztosítani kell az alábbi logikai kapcsolatokat:
 
+- Egy felhasználóhoz egy saját felhasználói profil tartozik.
+- Egy szolgáltatói profil egy felhasználóhoz kapcsolódik.
+- Egy szolgáltató több szolgáltatást is kezelhet.
+- Egy kategóriához több szolgáltatás tartozhat.
+- Egy felhasználó több szolgáltatót is elmenthet kedvencként.
+- Egy ügyfél több ajánlatkérést küldhet.
+- Egy ajánlatkéréshez ajánlat vagy ajánlatok kapcsolódhatnak.
+- Egy foglalás egy ügyfélhez és egy szolgáltatóhoz kapcsolódik.
+- Egy beszélgetésben több üzenet szerepelhet.
+- Egy szolgáltatóhoz több értékelés kapcsolódhat.
+- Egy felhasználóhoz több értesítés tartozhat.
+- Egy szolgáltatói profilhoz ellenőrzési információk kapcsolódhatnak.
 
-# 10. Nem funkcionális követelmények
+### 10.3. Adatkezelési követelmények
 
-## 10.1. Biztonság
-
-A rendszernek védenie kell a felhasználói adatokat és a platform működését.
-
-Követelmények:
-
-- Jelszavak biztonságos hash-elése bcrypt vagy Argon2 használatával.
-- Hitelesítés és jogosultságkezelés.
-- Backendoldali jogosultság-ellenőrzés minden védett műveletnél.
-- SQL injection elleni védelem paraméterezett lekérdezésekkel.
-- XSS elleni védelem.
-- CSRF elleni védelem, ha az alkalmazott hitelesítési megoldás ezt szükségessé teszi.
-- Biztonságos fájlfeltöltés.
-- Fájlméret- és fájltípus-korlátozás.
-- Bejelentkezési próbálkozások korlátozása.
-- HTTPS használata éles környezetben.
-- Környezeti változók használata érzékeny adatokhoz.
-- Adatbázis-biztonsági mentések.
-- Adminisztrátori műveletek naplózása.
-
-A hitelesítési megoldást úgy kell kialakítani, hogy a munkamenet vagy token biztonságosan legyen kezelve, és a hozzáférés szükség esetén visszavonható legyen.
-
-## 10.2. Adatvédelem
-
-A platformnak figyelembe kell vennie az Európai Unió általános adatvédelmi rendeletét (GDPR).
-
-Követelmények:
-
-- Adatkezelési tájékoztató.
-- Felhasználási feltételek.
-- Adatminimalizálás.
-- Csak szükséges személyes adatok gyűjtése.
-- Felhasználói adatok módosításának lehetősége.
-- Fiók törlésének kezdeményezése.
-- Dokumentumok korlátozott hozzáférése.
-- Adatok biztonságos tárolása.
-- Megfelelő adatmegőrzési szabályok.
-
-A valódi kereskedelmi indulás előtt a jogi dokumentumokat és az adatkezelési folyamatokat szakértővel is ellenőriztetni kell.
-
-## 10.3. Reszponzivitás
-
-A webalkalmazásnak az alábbi eszközökön is megfelelően kell működnie:
-
-- Asztali számítógép.
-- Laptop.
-- Tablet.
-- Okostelefon.
-
-A felhasználói felületnek különösen mobilon kell kényelmesen használhatónak lennie.
-
-## 10.4. Felhasználóbarát kialakítás
-
-- Egységes arculat.
-- Átlátható navigáció.
-- Logikus oldalszerkezet.
-- Könnyen használható űrlapok.
-- Érthető hibaüzenetek.
-- Egyértelmű visszajelzések.
-- Következetes gombok és ikonok.
-- Olvasható betűméretek.
-- Megfelelő kontraszt.
-
-## 10.5. Teljesítmény
-
-- Optimalizált képek.
-- Lapozható találati listák.
-- Adatbázis-indexek használata.
-- Felesleges API-hívások csökkentése.
-- Hatékony adatbázis-lekérdezések.
-- Nagyobb listák fokozatos betöltése.
-- Megfelelő hibakezelés.
+- Az adatok között biztosítani kell a megfelelő kapcsolatokat.
+- A kötelező adatok nem maradhatnak üresen.
+- Az egyedi azonosítóknak biztosítaniuk kell a rekordok megkülönböztetését.
+- A kapcsolódó adatok épségét meg kell őrizni.
+- A törlési és módosítási műveletek során figyelembe kell venni az adatkapcsolatokat.
+- A személyes adatokat csak a szükséges mértékben szabad kezelni.
+- A jelszavak nem tárolhatók olvasható formában.
 
 ---
 
-# 11. Üzleti és bevételi modell
+## 11. Biztonsági és adatvédelmi követelmények
 
-A ServiBe hosszú távon kereskedelmi szolgáltatásként is működhet.
+A rendszernek védenie kell a felhasználók személyes adatait és a platformon tárolt információkat.
 
-A cél az, hogy a platform alapfunkciói az ügyfelek számára ingyenesen elérhetők legyenek, miközben a szolgáltatók különböző előfizetési csomagokkal további lehetőségekhez juthatnak.
+Alapvető követelmények:
+- Biztonságos felhasználói azonosítás.
+- Jogosultságok ellenőrzése minden védett műveletnél.
+- Jelszavak biztonságos tárolása.
+- Hibás vagy jogosulatlan hozzáférési kísérletek kezelése.
+- Bemeneti adatok ellenőrzése.
+- Az adatbázis védelme a jogosulatlan hozzáféréstől.
+- A felhasználói adatokhoz való hozzáférés korlátozása.
+- A személyes adatok kezelése az adatvédelmi előírásoknak megfelelően.
 
-## 11.1. Ingyenes csomag
+A rendszer kialakításakor figyelembe kell venni a GDPR előírásait.
 
-Lehetséges funkciók:
+A felhasználók számára egyértelmű tájékoztatást kell biztosítani az adatkezelésről.
 
-- Alap szolgáltatói profil.
-- Korlátozott számú szolgáltatás.
-- Alap keresési megjelenés.
-- Ajánlatkérések fogadása.
-- Alapvető üzenetküldés.
-- Értékelések kezelése.
+---
 
-## 11.2. Pro csomag
+## 12. Felhasználói felület és használhatóság
 
-Lehetséges funkciók:
+A ServiBe felületének modernnek, áttekinthetőnek és könnyen kezelhetőnek kell lennie.
 
-- Több szolgáltatás kezelése.
-- Nagyobb referencia-képkeret.
-- Részletes statisztikák.
-- Kiemelt profilmegjelenés.
-- Fejlettebb naptárfunkciók.
-- További profiltestreszabási lehetőségek.
+### 12.1. Megjelenés
+- Egységes arculat és vizuális megjelenés.
+- Könnyen áttekinthető elrendezés.
+- Jól elkülönülő funkciók.
+- Olvasható szövegek és megfelelő kontraszt.
+- Egységes gombok, űrlapok és navigációs elemek.
 
-## 11.3. Business csomag
+### 12.2. Reszponzivitás
 
-Elsősorban vállalkozásoknak:
+A webalkalmazásnak különböző képernyőméreteken is használhatónak kell lennie.
 
-- Céges profil.
-- Több munkatárs kezelése.
-- Több szolgáltatási terület.
-- Haladó statisztikák.
-- Több felhasználói hozzáférés.
-- Ügyfélkezelési funkciók.
-- Kiemelt megjelenési lehetőségek.
+A felületnek támogatnia kell:
+- Asztali számítógépeket.
+- Laptopokat.
+- Táblagépeket.
+- Mobiltelefonokat.
 
-## 11.4. További bevételi lehetőségek
+### 12.3. Felhasználói visszajelzések
 
+A rendszernek egyértelmű visszajelzést kell adnia a felhasználói műveletekről.
+
+Például:
+- Sikeres regisztráció.
+- Sikeres bejelentkezés.
+- Sikeres adatmentés.
+- Sikeres ajánlatküldés.
+- Sikeres foglalás.
+- Hibás vagy hiányzó adatok.
+- Jogosultság hiánya.
+
+---
+
+## 13. Nem funkcionális követelmények
+
+A rendszernek a funkcionális elvárások mellett az alábbi minőségi követelményeknek is meg kell felelnie.
+
+**Megbízhatóság:** A rendszernek következetesen kell kezelnie a felhasználói műveleteket és az adatokat.
+
+**Teljesítmény:** A gyakori műveleteknek és az oldalak betöltésének megfelelő sebességgel kell működniük.
+
+**Biztonság:** A személyes és üzleti adatokhoz csak megfelelő jogosultsággal lehessen hozzáférni.
+
+**Bővíthetőség:** A rendszer kialakításának lehetővé kell tennie új szolgáltatási kategóriák és funkciók későbbi hozzáadását.
+
+**Karbantarthatóság:** A rendszernek áttekinthetően fejleszthetőnek és javíthatónak kell lennie.
+
+**Használhatóság:** A funkcióknak egyértelműen és könnyen kezelhetően kell megjelenniük.
+
+---
+
+## 14. Üzleti modell
+
+A ServiBe hosszú távú célja egy fenntartható, bevételt termelő szolgáltatói platform kialakítása.
+
+A platform üzleti modelljének alapja a szolgáltatók és az ügyfelek összekapcsolása.
+
+A bevételszerzés lehetséges irányai:
+- Előfizetéses szolgáltatói csomagok.
 - Kiemelt szolgáltatói megjelenés.
-- Hirdetési lehetőségek.
-- Későbbi tranzakciós jutalék.
-- Extra szolgáltatói funkciók.
+- Fizetett hirdetési lehetőségek.
+- Későbbiekben a platformon keresztül létrejött szolgáltatások utáni jutalék.
 
-A konkrét árakat a piac és a versenytársak vizsgálata után kell meghatározni.
-
-A kezdeti időszakban célszerű ingyenes belépési lehetőséget biztosítani a szolgáltatók számára, hogy a platform megfelelő számú felhasználót és szolgáltatót tudjon elérni.
+A konkrét díjak, csomagok, fizetési feltételek és jutalékok nem képezik a jelen specifikáció végleges funkcionális követelményeit.
 
 ---
 
-# 12. A projekt sikerességének feltételei
+## 15. Tesztelési és elfogadási követelmények
 
-A ServiBe akkor tekinthető sikeresen megvalósított projektnek, ha:
+A rendszer akkor tekinthető megfelelően működőképesnek, ha a meghatározott funkciók tesztelhetők és a hozzájuk tartozó elvárt eredményeket teljesítik.
 
-- A felhasználók regisztrálhatnak és bejelentkezhetnek.
-- A jogosultságok megfelelően működnek.
-- A szolgáltatók saját profilt hozhatnak létre.
-- A szolgáltatók kezelhetik saját szolgáltatásaikat.
-- Az ügyfelek kereshetnek a szolgáltatók között.
-- Az ügyfelek ajánlatkéréseket küldhetnek.
-- A szolgáltatók ajánlatokat készíthetnek.
-- Az ajánlatok elfogadása és elutasítása működik.
-- Az időpontfoglalások kezelhetők.
-- Az ügyfelek és szolgáltatók kommunikálhatnak.
-- A teljesített szolgáltatások értékelhetők.
-- Az adminisztrátor kezelheti a rendszer adatait.
-- Az alkalmazás mobilon és számítógépen is használható.
-- A rendszer megfelelő hibakezeléssel és alapvető biztonsági védelemmel rendelkezik.
+A tesztelés során ellenőrizni kell:
+
+### 15.1. Felhasználói fiókok
+- Sikeres regisztráció.
+- Bejelentkezés.
+- Hibás adatok kezelése.
+- Jogosultságok ellenőrzése.
+- Saját profil módosítása.
+
+### 15.2. Szolgáltatói funkciók
+- Szolgáltatói profil létrehozása és kezelése.
+- Szolgáltatások létrehozása és módosítása.
+- Szolgáltatások megjelenítése.
+- Szolgáltatói ellenőrzési folyamat kezelése.
+
+### 15.3. Keresés
+- Szolgáltatók keresése.
+- Kategória szerinti szűrés.
+- Helyszín szerinti szűrés.
+- Több keresési feltétel együttes használata.
+
+### 15.4. Ügyfélfolyamatok
+- Kedvencek kezelése.
+- Ajánlatkérés létrehozása.
+- Ajánlat megtekintése.
+- Ajánlat elfogadása vagy elutasítása.
+- Foglalás kezelése.
+- Üzenetküldés.
+- Értékelés leadása.
+
+### 15.5. Adminisztráció
+- Felhasználók kezelése.
+- Szolgáltatói profilok ellenőrzése.
+- Bejelentések kezelése.
+- Kategóriák kezelése.
+- Jogosulatlan adminisztrációs hozzáférés megakadályozása.
+
+### 15.6. Általános működés
+- Reszponzív megjelenés.
+- Adatbázis-kapcsolat működése.
+- Hibás adatok kezelése.
+- Jogosulatlan hozzáférések megakadályozása.
+- Adatok következetes mentése és lekérdezése.
 
 ---
 
-# 13. Összegzés
+## 16. A projekt sikerességének feltételei
 
-A ServiBe egy komplex, magyarországi piacra tervezett szakemberkereső és szolgáltatáskezelő webalkalmazás.
+A projekt akkor tekinthető sikeresnek, ha:
 
-A projekt célja, hogy a szolgáltatást kereső ügyfelek és a szolgáltatásokat kínáló szakemberek, vállalkozások és magánszemélyek számára közös, könnyen használható platformot biztosítson.
+- Az ügyfelek képesek szolgáltatókat keresni és kiválasztani.
+- A szolgáltatók képesek profiljukat és szolgáltatásaikat kezelni.
+- Az ügyfelek és szolgáltatók között működik az ajánlatkérés és ajánlatadás.
+- A foglalások kezelhetők.
+- A felhasználók képesek kommunikálni egymással.
+- Az értékelési rendszer működik.
+- Az adminisztrátorok képesek felügyelni a platformot.
+- A rendszer megfelelően kezeli a jogosultságokat és a személyes adatokat.
+- A webalkalmazás különböző eszközökön is használható.
+- A rendszer átlátható, megbízható és továbbfejleszthető.
 
-A rendszer a hagyományos szakemberkeresésen túl támogatja az ajánlatkérést, az ajánlatadást, az időpontfoglalást, a kommunikációt és az értékelést.
+---
 
-A fejlesztés Angular, TypeScript, Node.js, Express.js és MySQL technológiák felhasználásával történik.
+## 17. Összegzés
 
-A két fejlesztő közös GitHub repositoryban, egymással összehangolt munkafolyamatban dolgozik.
+A ServiBe egy olyan online szolgáltatókereső és szolgáltatáskezelő platform, amely egy helyen biztosítja a szolgáltatók bemutatkozását, a szolgáltatások keresését, az ajánlatkérést, az időpontfoglalást, a kommunikációt és az értékelést.
 
-A hosszú távú elképzelés egy olyan megbízható szolgáltatói piactér létrehozása, amely Magyarországon valódi segítséget nyújt a mindennapi szolgáltatások megtalálásában és intézésében.
+A projekt célja egy olyan rendszer létrehozása, amely mind az ügyfelek, mind a szolgáltatók számára egyszerűbbé és átláthatóbbá teszi a szolgáltatásokkal kapcsolatos ügyintézést.
+
+A ServiBe hosszú távon egy Magyarországon használható, bővíthető és üzletileg is fenntartható platformként kíván működni.
+
+**ServiBe – Találd meg. Foglald le. Intézd.**
