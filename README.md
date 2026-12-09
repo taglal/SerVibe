@@ -18,7 +18,7 @@
 - Adatbázis: MySQL
 - Verziókezelés: Git, GitHub
 
-**Szlogen:** Találd meg. Foglald le. Intézd.
+
 
 ---
 
@@ -46,62 +46,81 @@ A rendszer az alábbi problémákra kínál megoldást:
 
 A ServiBe ezeket a folyamatokat egy közös rendszerben fogja össze.
 
-## 4. Célközönség
+4. Célközönség
 
-### 4.1. Ügyfelek
+A ServiBe elsődleges célközönségét azok a Magyarországon élő magánszemélyek és szolgáltatók alkotják, akik szeretnék egyszerűbbé és gyorsabbá tenni a szolgáltatások keresését, kínálását és igénybevételét.
 
-Olyan magánszemélyek, akik különböző szolgáltatásokat szeretnének igénybe venni.
+4.1. Szolgáltatást kereső magánszemélyek
 
-Lehetőségeik:
-- Szolgáltatók keresése és böngészése.
-- Szolgáltatói profilok megtekintése.
-- Szolgáltatások részletes megismerése.
-- Kedvenc szolgáltatók mentése.
-- Ajánlatkérés küldése.
-- Kapott ajánlatok megtekintése.
-- Időpontfoglalás.
-- Üzenetváltás a szolgáltatókkal.
-- Korábbi szolgáltatások értékelése.
+Olyan emberek, akik valamilyen hétköznapi vagy speciális feladat elvégzéséhez szakembert keresnek.
 
-### 4.2. Szolgáltatók
+Jellemző igényeik:
 
-Olyan szakemberek vagy vállalkozások, akik szolgáltatásokat szeretnének kínálni a platformon.
+Megbízható szakember gyors megtalálása.
 
-Lehetőségeik:
-- Szolgáltatói profil létrehozása és kezelése.
-- Bemutatkozó információk megadása.
-- Szolgáltatások létrehozása és módosítása.
-- Szolgáltatások kategóriákba sorolása.
-- Ügyfélmegkeresések fogadása.
-- Ajánlatok készítése és elküldése.
-- Foglalások kezelése.
-- Üzenetváltás az ügyfelekkel.
-- Értékelések megtekintése.
+Szolgáltatások és árak összehasonlítása.
 
-### 4.3. Vendégek
+Szolgáltatói referenciák és értékelések megtekintése.
 
-Olyan látogatók, akik még nem rendelkeznek felhasználói fiókkal.
+Ajánlatok bekérése és összehasonlítása.
 
-Lehetőségeik:
-- A nyilvános főoldal megtekintése.
-- Szolgáltatások és szolgáltatói profilok böngészése.
-- A nyilvánosan elérhető információk megismerése.
-- Regisztráció és bejelentkezés kezdeményezése.
+Időpont egyeztetése és foglalása.
 
-Azok a funkciók, amelyek személyes adatokhoz vagy felhasználói műveletekhez kötöttek, bejelentkezést igényelnek.
+Egyszerű kapcsolattartás a kiválasztott szakemberrel.
 
-### 4.4. Adminisztrátorok
+Például egy magánszemély festőt, villanyszerelőt, fodrászt, autószerelőt vagy magántanárt keres.
 
-A rendszer működésének felügyeletéért és a felhasználói tartalmak kezeléséért felelős személyek.
+4.2. Egyéni vállalkozók és szakemberek
 
-Lehetőségeik:
-- Felhasználók kezelése.
-- Szolgáltatói profilok ellenőrzése.
-- Bejelentett tartalmak vizsgálata.
-- Nem megfelelő tartalmak kezelése.
-- Szolgáltatási kategóriák kezelése.
-- A platform működésének felügyelete.
+Olyan önállóan dolgozó szakemberek, akik szeretnék szolgáltatásaikat szélesebb közönség számára elérhetővé tenni.
 
+Jellemző igényeik:
+
+Online megjelenési lehetőség.
+
+Saját szolgáltatások bemutatása.
+
+Új ügyfelek elérése.
+
+Ajánlatkérések fogadása és kezelése.
+
+Időpontok és ügyfélmegkeresések áttekintése.
+
+Saját szakmai hírnév építése értékelések segítségével.
+
+4.3. Kis- és középvállalkozások
+
+Olyan vállalkozások, amelyek különböző szolgáltatásokat kínálnak, és szeretnék bővíteni ügyfélkörüket.
+
+Jellemző igényeik:
+
+Vállalkozásuk online bemutatása.
+
+Több szolgáltatás együttes megjelenítése.
+
+Új érdeklődők és ügyfelek elérése.
+
+Ügyfélmegkeresések kezelése.
+
+Szolgáltatásaik és ajánlataik naprakészen tartása.
+
+Online jelenlétük erősítése.
+
+4.4. Helyi szolgáltatásokat kereső ügyfelek
+
+Olyan felhasználók, akik elsősorban a lakóhelyükön vagy annak közelében szeretnének szolgáltatást igénybe venni.
+
+Számukra különösen fontos:
+
+A szolgáltató földrajzi elhelyezkedése.
+
+A szolgáltatási terület megismerése.
+
+A helyben elérhető szakemberek megtalálása.
+
+A szolgáltatók elérhetőségének és kínálatának összehasonlítása.
+
+A ServiBe célja, hogy ezeknek a célcsoportoknak egy közös, könnyen használható platformot biztosítson.
 ---
 
 ## 5. Szolgáltatási kategóriák
