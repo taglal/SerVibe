@@ -46,82 +46,58 @@ A rendszer az alábbi problémákra kínál megoldást:
 
 A ServiBe ezeket a folyamatokat egy közös rendszerben fogja össze.
 
-4. Célközönség
+## 4. Célközönség
 
-A ServiBe elsődleges célközönségét azok a Magyarországon élő magánszemélyek és szolgáltatók alkotják, akik szeretnék egyszerűbbé és gyorsabbá tenni a szolgáltatások keresését, kínálását és igénybevételét.
+A ServiBe elsődleges célközönségét azok a Magyarországon élő magánszemélyek, egyéni vállalkozók és vállalkozások alkotják, akik szolgáltatásokat szeretnének keresni, kínálni vagy igénybe venni.
 
-4.1. Szolgáltatást kereső magánszemélyek
+A platform célja, hogy mindkét oldal számára egyszerűbbé tegye a szolgáltatásokkal kapcsolatos ügyintézést.
 
-Olyan emberek, akik valamilyen hétköznapi vagy speciális feladat elvégzéséhez szakembert keresnek.
+### 4.1. Szolgáltatást kereső magánszemélyek
 
-Jellemző igényeik:
-
-Megbízható szakember gyors megtalálása.
-
-Szolgáltatások és árak összehasonlítása.
-
-Szolgáltatói referenciák és értékelések megtekintése.
-
-Ajánlatok bekérése és összehasonlítása.
-
-Időpont egyeztetése és foglalása.
-
-Egyszerű kapcsolattartás a kiválasztott szakemberrel.
-
-Például egy magánszemély festőt, villanyszerelőt, fodrászt, autószerelőt vagy magántanárt keres.
-
-4.2. Egyéni vállalkozók és szakemberek
-
-Olyan önállóan dolgozó szakemberek, akik szeretnék szolgáltatásaikat szélesebb közönség számára elérhetővé tenni.
+Olyan felhasználók, akik különböző hétköznapi vagy speciális feladatok elvégzéséhez szakembert keresnek.
 
 Jellemző igényeik:
+- Megbízható szakemberek gyors megtalálása.
+- Szolgáltatások és árak összehasonlítása.
+- Szolgáltatói profilok és értékelések megtekintése.
+- Ajánlatok bekérése és összehasonlítása.
+- Időpontok egyeztetése és foglalása.
+- Egyszerű kapcsolattartás a kiválasztott szolgáltatókkal.
 
-Online megjelenési lehetőség.
+### 4.2. Egyéni vállalkozók és önálló szakemberek
 
-Saját szolgáltatások bemutatása.
-
-Új ügyfelek elérése.
-
-Ajánlatkérések fogadása és kezelése.
-
-Időpontok és ügyfélmegkeresések áttekintése.
-
-Saját szakmai hírnév építése értékelések segítségével.
-
-4.3. Kis- és középvállalkozások
-
-Olyan vállalkozások, amelyek különböző szolgáltatásokat kínálnak, és szeretnék bővíteni ügyfélkörüket.
+Olyan szakemberek, akik saját szolgáltatásaikat szeretnék bemutatni, és új ügyfeleket szeretnének elérni.
 
 Jellemző igényeik:
+- Online megjelenési lehetőség biztosítása.
+- Saját szolgáltatások bemutatása.
+- Új ügyfelek elérése.
+- Ajánlatkérések fogadása és kezelése.
+- Foglalások és ügyfélmegkeresések áttekintése.
+- Szakmai hírnév építése az ügyfélértékelések segítségével.
 
-Vállalkozásuk online bemutatása.
+### 4.3. Kis- és középvállalkozások
 
-Több szolgáltatás együttes megjelenítése.
+Olyan vállalkozások, amelyek különböző szolgáltatásokat kínálnak, és szeretnék bővíteni ügyfélkörüket, valamint erősíteni online jelenlétüket.
 
-Új érdeklődők és ügyfelek elérése.
+Jellemző igényeik:
+- Vállalkozásuk online bemutatása.
+- Több szolgáltatás együttes megjelenítése.
+- Új érdeklődők és ügyfelek elérése.
+- Ügyfélmegkeresések kezelése.
+- Szolgáltatásaik és ajánlataik naprakészen tartása.
+- Online jelenlétük és ismertségük növelése.
 
-Ügyfélmegkeresések kezelése.
-
-Szolgáltatásaik és ajánlataik naprakészen tartása.
-
-Online jelenlétük erősítése.
-
-4.4. Helyi szolgáltatásokat kereső ügyfelek
+### 4.4. Helyi szolgáltatásokat kereső ügyfelek
 
 Olyan felhasználók, akik elsősorban a lakóhelyükön vagy annak közelében szeretnének szolgáltatást igénybe venni.
 
-Számukra különösen fontos:
-
-A szolgáltató földrajzi elhelyezkedése.
-
-A szolgáltatási terület megismerése.
-
-A helyben elérhető szakemberek megtalálása.
-
-A szolgáltatók elérhetőségének és kínálatának összehasonlítása.
-
-A ServiBe célja, hogy ezeknek a célcsoportoknak egy közös, könnyen használható platformot biztosítson.
----
+Jellemző igényeik:
+- A közelben elérhető szakemberek megtalálása.
+- A szolgáltatók földrajzi elhelyezkedésének megismerése.
+- A szolgáltatási területek összehasonlítása.
+- Helyi szolgáltatók elérhetőségének megtekintése.
+- A megfelelő szolgáltató kiválasztása.
 
 ## 5. Szolgáltatási kategóriák
 
